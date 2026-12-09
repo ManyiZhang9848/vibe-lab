@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<title>Helen 的影单</title>
+<rect width="1024" height="1024" fill="#F7F6F3"/>
+<g transform="rotate(-8.0 512 512)">
+<rect x="162" y="303" width="700" height="418" rx="52" fill="#15171A"/>
+<circle cx="162" cy="512" r="66" fill="#F7F6F3"/>
+<circle cx="862" cy="512" r="66" fill="#F7F6F3"/>
+<line x1="650" y1="321" x2="650" y2="703"
+      stroke="#F7F6F3" stroke-width="15" stroke-dasharray="15 24"/>
+<polygon points="336,424 480,512 336,600" fill="#8A6A3B"/>
+</g>
+</svg>
