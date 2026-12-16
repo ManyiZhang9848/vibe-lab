@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<title>拼豆工坊 · Perler Studio | 下班研究所 Offwork Lab</title>
+<style>
+  :root {
+    --bg: #F6F3EC;
+    --bg-accent: #EFEADE;
+    --surface: #FFFEFA;
+    --surface-hover: #FFFFFF;
+    --surface-muted: #EFECE4;
+    --ink: #1B1916;
+    --ink-2: #555047;
+    --ink-3: #8A8275;
+    --line-solid: #E4DECF;
+    --line-dash: #D2C9B6;
+    --coral: #D94854;
+    --coral-ink: #B3323D;
+    --coral-soft: #FCECEE;
+    --teal: #0F8282;
+    --teal-soft: #E3F4F3;
+    --violet: #625CA0;
+    --violet-soft: #EEEDF8;
+    --shadow-sm: 0 1px 2px rgba(27, 25, 22, 0.04), 0 6px 18px -10px rgba(27, 25, 22, 0.10);
+    --shadow-md: 0 4px 12px rgba(27, 25, 22, 0.06), 0 18px 36px -16px rgba(27, 25, 22, 0.16);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111315;
+    --bg-accent: #171A1E;
+    --surface: #181B20;
+    --surface-hover: #1D2127;
+    --surface-muted: #21262D;
+    --ink: #EDEBE6;
+    --ink-2: #A39F96;
+    --ink-3: #6F6C65;
+    --line-solid: #282D35;
+    --line-dash: #343B45;
+    --coral: #FF6B77;
+    --coral-ink: #FF8E97;
+    --coral-soft: rgba(255, 107, 119, 0.14);
+    --teal: #38C6C6;
+    --teal-soft: rgba(56, 198, 198, 0.14);
+    --violet: #9B95D9;
+    --violet-soft: rgba(155, 149, 217, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 20px -12px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42), 0 20px 40px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--line-solid) 0.85px, transparent 0.85px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: background-color .25s ease, color .25s ease;
+  }
+
+  .page-glow {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 360px;
+    background: linear-gradient(180deg, var(--bg-accent) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: calc(20px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom));
+  }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-solid);
+    flex-wrap: wrap;
+  }
+
+  .crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line-solid);
+    transition: border-color .18s, transform .15s;
+  }
+
+  .crumb a:hover {
+    border-color: var(--coral);
+    transform: translateX(-2px);
+  }
+
+  .drop-code {
+    font: 700 11px/1 var(--mono);
+    letter-spacing: 0.1em;
+    color: var(--coral);
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--coral-soft);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-solid);
+    background: var(--surface);
+    color: var(--ink-2);
+    font: 500 12.5px/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .18s, color .18s, transform .15s;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--coral);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 36px 0 30px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font: 600 12px/1.2 var(--mono);
+    letter-spacing: 0.16em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 span {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(1rem, 1.9vw, 1.3rem);
+    color: var(--ink-3);
+    margin-left: 10px;
+  }
+
+  .hero-desc {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--ink-2);
+  }
+
+  .hero-actions {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--coral);
+    color: #fff;
+    font: 600 14.5px/1 var(--sans);
+    text-decoration: none;
+    box-shadow: 0 8px 20px -6px rgba(217, 72, 84, 0.45);
+    transition: transform .18s, filter .18s;
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line-solid);
+    color: var(--ink);
+    font: 600 14px/1 var(--sans);
+    text-decoration: none;
+    transition: border-color .18s, transform .18s;
+  }
+
+  .cta-secondary:hover {
+    border-color: var(--ink-3);
+    transform: translateY(-2px);
+  }
+
+  /* Interactive Pegboard Visual */
+  .pegboard-card {
+    background: var(--surface);
+    border: 1px solid var(--line-solid);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .peg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 600 11.5px/1 var(--mono);
+    color: var(--ink-3);
+    margin-bottom: 12px;
+  }
+
+  .peg-readout {
+    color: var(--coral);
+    font-weight: 700;
+  }
+
+  .peg-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--surface-muted);
+  }
+
+  .bead {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    box-shadow: inset 0 -2px 3px rgba(0,0,0,0.18), inset 0 2px 3px rgba(255,255,255,0.45);
+    transition: transform .14s ease;
+  }
+
+  .bead::after {
+    content: "";
+    position: absolute;
+    inset: 31%;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.16);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.28);
+  }
+
+  .bead:hover {
+    transform: scale(1.18);
+    z-index: 2;
+  }
+
+  /* Process Steps */
+  .steps-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+
+  .step-box {
+    background: var(--surface);
+    border: 1px solid var(--line-solid);
+    border-radius: var(--radius-md);
+    padding: 15px 17px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .step-num {
+    font: 700 12px/1 var(--mono);
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: var(--coral-soft);
+    color: var(--coral-ink);
+    flex-shrink: 0;
+  }
+
+  .step-box h3 {
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 3px;
+  }
+
+  .step-box p {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  /* Workbench Cards */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-solid);
+  }
+
+  .sec-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .sec-sub {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--line-solid);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, border-color .22s;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-dash);
+  }
+
+  .tool-banner {
+    height: 118px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tb-pro { background: linear-gradient(135deg, #0F1923 0%, #1B2D3E 55%, #2B1A24 100%); }
+  .tb-lite { background: linear-gradient(135deg, #58558C 0%, #6F6AA6 55%, #8A84C2 100%); }
+  .tb-kitty { background: linear-gradient(135deg, #C8324B 0%, #E04F67 55%, #B82942 100%); }
+
+  .tb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tb-badge {
+    font: 700 10.5px/1 var(--mono);
+    letter-spacing: 0.12em;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .tb-rec {
+    font: 700 10.5px/1 var(--sans);
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #FF4655;
+    color: #fff;
+  }
+
+  .tb-sub {
+    font: 600 13px/1.3 var(--sans);
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .tool-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .tool-body h3 {
+    font-size: 17.5px;
+    font-weight: 650;
+    margin-bottom: 7px;
+  }
+
+  .tool-body p {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.62;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .tag {
+    font: 500 11.5px/1 var(--sans);
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--surface-muted);
+    color: var(--ink-2);
+  }
+
+  .tool-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-dash);
+  }
+
+  .tool-meta {
+    font: 600 11.5px/1 var(--mono);
+    color: var(--ink-3);
+  }
+
+  .tool-go {
+    font: 600 13px/1 var(--sans);
+    color: var(--coral);
+    transition: transform .18s;
+  }
+
+  .tool-card:hover .tool-go {
+    transform: translateX(3px);
+  }
+
+  footer {
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-solid);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  footer a {
+    color: var(--ink-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-dash);
+  }
+
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .steps-strip { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  (function() {
+    var saved = localStorage.getItem("offwork-theme") || localStorage.getItem("vibe-escape-theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (saved === "dark" || (!saved && prefersDark)) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+</head>
+<body>
+<div class="page-glow"></div>
+
+<div class="container">
+  <nav class="topbar">
+    <div class="crumb">
+      <a href="../index.html">← 下班研究所 · Offwork Lab</a>
+      <span class="drop-code">DROP #02 · TACTILE CRAFT</span>
+    </div>
+    <div class="top-actions">
+      <a class="icon-btn" href="../escape-series/index.html">去看 #01 出逃系列 →</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题">
+        <span id="themeIco">☾</span>
+        <span id="themeTxt">深色</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Weekend Craft Kit · 100% Local Processing</div>
+      <h1>拼豆工坊<span>Perler &amp; Fuse Bead Studio</span></h1>
+      <p class="hero-desc">周末不想出门人挤人，就在家安安静静拼一盘豆子。上传爱豆、自家宠物或任意像素插画，本地秒转 Perler / Hama 真实珠色代码，支持多规格对比、画笔逐格精修，一键导出带色号坐标的施工大图与豆量采购 CSV。</p>
+      <div class="hero-actions">
+        <a class="cta-primary" href="studio.html">打开专业深色工作台 →</a>
+        <a class="cta-secondary" href="sample-kitty.html">试玩蝴蝶结小猫样板</a>
+      </div>
+    </div>
+
+    <div class="pegboard-card" aria-label="交互拼豆板预览">
+      <div class="peg-head">
+        <span>PEGBOARD · HOVER TO INSPECT</span>
+        <span class="peg-readout" id="pegReadout">点选珠子看色号</span>
+      </div>
+      <div class="peg-grid" id="pegGrid"></div>
+    </div>
+  </header>
+
+  <section class="steps-strip" aria-label="三步制作流程">
+    <div class="step-box">
+      <span class="step-num">STEP 01</span>
+      <div>
+        <h3>上传任意照片或粘贴截图</h3>
+        <p>图像完全在你的手机/电脑浏览器本地解析，绝不上传服务器，隐私零顾虑。</p>
+      </div>
+    </div>
+    <div class="step-box">
+      <span class="step-num">STEP 02</span>
+      <div>
+        <h3>挑尺寸 &amp; 自动合并近似杂色</h3>
+        <p>29 格钥匙扣到 156 格巨幅装饰画一键切换，支持自动去背景与画笔/橡皮手动微调。</p>
+      </div>
+    </div>
+    <div class="step-box">
+      <span class="step-num">STEP 03</span>
+      <div>
+        <h3>导出高清色号施工图 + 豆量单</h3>
+        <p>每格自动印上真实色号（如 H2 / E6），附带各色颗数 CSV 清单，照单买豆不浪费。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 class="sec-title">选择你的工作台</h2>
+      <span class="sec-sub">两套生图工作台 + 一套成品跟拼样板，全部离线秒开</span>
+    </div>
+
+    <div class="cards-grid">
+      <a class="tool-card" href="studio.html">
+        <div class="tool-banner tb-pro">
+          <div class="tb-top">
+            <span class="tb-badge">PRO WORKBENCH</span>
+            <span class="tb-rec">主力推荐</span>
+          </div>
+          <div class="tb-sub">多规格同屏预览 · 涂色橡皮精修 · 高清大图导出</div>
+        </div>
+        <div class="tool-body">
+          <h3>拼豆工坊 · 专业深色画板</h3>
+          <p>适合精细修图与大尺寸创作。一次上传即可同屏对比 29 / 36 / 52 / 78 / 104 / 156 六种规格效果，支持选中任意珠色在画布上逐格修补细节与撤销重做。</p>
+          <div class="tags">
+            <span class="tag">6 档规格同屏对比</span>
+            <span class="tag">画笔/橡皮微调</span>
+            <span class="tag">CSV + PNG 施工图</span>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-meta">PERLER / HAMA · DARK UI</span>
+            <span class="tool-go">开始创作 ›</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="lite.html">
+        <div class="tool-banner tb-lite">
+          <div class="tb-top">
+            <span class="tb-badge">LITE GENERATOR</span>
+          </div>
+          <div class="tb-sub">清爽浅色界面 · 手机端单手友好 · 三步直出</div>
+        </div>
+        <div class="tool-body">
+          <h3>拼豆图纸生成器 · 极简快速版</h3>
+          <p>适合新手与手机端随手转图。温润纸白界面，选图 → 定边长与颜色上限 → 自动剔除纯色背景，3 秒直出完整色号用量统计表与网格图纸。</p>
+          <div class="tags">
+            <span class="tag">手机触屏优化</span>
+            <span class="tag">智能背景剔除</span>
+            <span class="tag">色号用量明细表</span>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-meta">MOBILE-FIRST · LIGHT UI</span>
+            <span class="tool-go">快速出图 ›</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tool-card" href="sample-kitty.html">
+        <div class="tool-banner tb-kitty">
+          <div class="tb-top">
+            <span class="tb-badge">INTERACTIVE DEMO</span>
+          </div>
+          <div class="tb-sub">无需找图直接体验 · 36 至 156 格五档成品跟拼</div>
+        </div>
+        <div class="tool-body">
+          <h3>蝴蝶结小猫 · 交互跟拼图纸样板</h3>
+          <p>手头暂时没图？点开即可直接体验成品交互图纸：支持无级滚轮缩放查看单格色号（H2 白 / H7 黑 / E6 粉红 / A5 黄）、切换 5 种画板尺寸并直接下载打印。</p>
+          <div class="tags">
+            <span class="tag">4 色极简好拼</span>
+            <span class="tag">五种尺寸实测</span>
+            <span class="tag">无级缩放跟拼</span>
+          </div>
+          <div class="tool-foot">
+            <span class="tool-meta">4 COLORS · READY TO BEAD</span>
+            <span class="tool-go">打开样板 ›</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div>下班研究所 · Offwork Lab — Drop #02 拼豆工坊（所有图片均在浏览器本地处理，不上传云端）</div>
+    <div>
+      <a href="../index.html">返回研究所总站</a>
+      &nbsp;·&nbsp;
+      <a href="../escape-series/index.html">Drop #01 出逃系列</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function() {
+  // Theme switcher
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var themeIco = document.getElementById("themeIco");
+  var themeTxt = document.getElementById("themeTxt");
+
+  function syncTheme() {
+    var isDark = root.getAttribute("data-theme") === "dark";
+    themeIco.textContent = isDark ? "☀" : "☾";
+    themeTxt.textContent = isDark ? "浅色" : "深色";
+  }
+  syncTheme();
+
+  themeBtn.addEventListener("click", function() {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    if (next === "dark") root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    localStorage.setItem("offwork-theme", next);
+    localStorage.setItem("vibe-escape-theme", next);
+    syncTheme();
+  });
+
+  // Interactive Pixel Heart / Cat Bow Pegboard
+  var palette = {
+    ".": { hex: "#E3DDD0", code: "空", name: "底板留白" },
+    "K": { hex: "#23262B", code: "H7", name: "午夜黑 · Black" },
+    "W": { hex: "#FFFFFF", code: "H2", name: "纯白 · White" },
+    "R": { hex: "#F13D74", code: "E6", name: "蝴蝶结粉 · Rose" },
+    "Y": { hex: "#F4D738", code: "A5", name: "亮黄 · Yellow" },
+    "T": { hex: "#2CC5C5", code: "P11", name: "薄荷青 · Teal" }
+  };
+  var pattern = [
+    ".KK...KK.",
+    "KWWK.KRRK",
+    "KWWKKKRRK",
+    "KWWWWWRRK",
+    "KWKWKWWWK",
+    "KWWWYWWWK",
+    ".KWWWWWK.",
+    "..KRRRRK.",
+    "...KKKK.."
+  ].join("");
+
+  var grid = document.getElementById("pegGrid");
+  var readout = document.getElementById("pegReadout");
+  var keys = ["R", "T", "Y", "W", "K"];
+
+  pattern.split("").forEach(function(ch) {
+    var cur = ch;
+    var el = document.createElement("div");
+    el.className = "bead";
+    function paint(k) {
+      var p = palette[k];
+      el.style.background = p.hex;
+      el.style.opacity = k === "." ? "0.35" : "1";
+    }
+    paint(cur);
+    el.addEventListener("mouseenter", function() {
+      var p = palette[cur];
+      readout.textContent = p.code + " · " + p.name;
+    });
+    el.addEventListener("click", function() {
+      var idx = (keys.indexOf(cur) + 1) % keys.length;
+      cur = keys[idx];
+      paint(cur);
+      var p = palette[cur];
+      readout.textContent = "已换珠 → " + p.code + " · " + p.name;
+    });
+    grid.appendChild(el);
+  });
+})();
+</script>
+</body>
+</html>

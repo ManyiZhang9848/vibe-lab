@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
-<title>出逃系列 · Escape Series | Vibe Lab</title>
+<title>出逃系列 · Escape Series | 下班研究所 Offwork Lab</title>
 <style>
   :root {
     --bg: #F6F3EC;
@@ -776,7 +776,7 @@
 </style>
 <script>
   (function() {
-    var saved = localStorage.getItem("vibe-escape-theme");
+    var saved = localStorage.getItem("offwork-theme") || localStorage.getItem("vibe-escape-theme");
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     if (saved === "dark" || (!saved && prefersDark)) {
       document.documentElement.setAttribute("data-theme", "dark");
@@ -790,18 +790,15 @@
 <div class="container">
   <nav class="topbar">
     <div class="origin-tag">
-      <span class="origin-code">SHA / PVG</span>
-      <span>Vibe Lab · Escape Series</span>
+      <a href="../index.html" class="origin-code" style="text-decoration:none;display:inline-flex;align-items:center;gap:5px">← 下班研究所</a>
+      <span>DROP #01 · SHA / PVG 出逃系列</span>
     </div>
     <div class="top-actions">
+      <a class="icon-btn" href="../perler-studio/index.html">去看 #02 拼豆工坊 →</a>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色主题">
         <span id="themeIco">☾</span>
         <span id="themeTxt">深色</span>
       </button>
-      <a class="icon-btn" href="https://github.com/manyizhang9848/vibe-lab" target="_blank" rel="noopener">
-        <span>GitHub</span>
-        <span>↗</span>
-      </a>
     </div>
   </nav>
 
@@ -1073,11 +1070,13 @@
   </section>
 
   <footer>
-    <div>Vibe Lab · Escape Series · 全部页面均为独立单文件 HTML，支持离线保存与随时修改</div>
+    <div>下班研究所 · Offwork Lab — Drop #01 出逃系列（独立单文件 HTML，支持离线保存与使用）</div>
     <div>
-      <a href="escape-portal.html">极简入口 Portal</a>
+      <a href="../index.html">返回研究所总站</a>
       &nbsp;·&nbsp;
-      <a href="https://github.com/manyizhang9848/vibe-lab" target="_blank" rel="noopener">GitHub @manyizhang9848</a>
+      <a href="../perler-studio/index.html">Drop #02 拼豆工坊</a>
+      &nbsp;·&nbsp;
+      <a href="escape-portal.html">极简入口 Portal</a>
     </div>
   </footer>
 </div>
@@ -1104,6 +1103,7 @@
     } else {
       root.removeAttribute("data-theme");
     }
+    localStorage.setItem("offwork-theme", next);
     localStorage.setItem("vibe-escape-theme", next);
     syncThemeUI();
   });
