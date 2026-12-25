@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海航PLUS 666档 · 北京往返适配分析（26冬春航季）</title>
+<meta name="theme-color" content="#105ca7">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --ink:#1a2233; --muted:#6b7484;
+  --line:#e6e9ef; --accent:#0f5fa8; --accent-soft:#e8f1fa;
+  --good:#0c8a54; --good-soft:#e6f5ee; --warn:#b96a00; --warn-soft:#fdf2e0;
+  --bad:#b03a3a; --bad-soft:#fbeaea; --tag-soft:#eef0f4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:60px}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px}
+header{background:linear-gradient(135deg,#0f5fa8 0%,#0a3d73 100%);color:#fff;border-radius:16px;padding:28px 24px;margin-bottom:18px}
+header h1{font-size:22px;font-weight:700;margin-bottom:8px}
+header .sub{font-size:13px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .num{font-size:26px;font-weight:700;color:var(--accent)}
+.stat .lab{font-size:12px;color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+section h2{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+section h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+section h2 .dot.g{background:var(--good)}
+.top-good{border:2px solid var(--good);box-shadow:0 2px 12px rgba(12,138,84,.08)}
+.note{font-size:13px;color:var(--muted);margin-bottom:12px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:20px;background:var(--tag-soft);color:var(--muted);white-space:nowrap}
+.tag.g{background:var(--good-soft);color:var(--good)}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.dest-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dest{background:var(--accent-soft);color:var(--accent);font-size:13px;padding:4px 12px;border-radius:20px;font-weight:600}
+.dest.ok{background:var(--good-soft);color:var(--good)}
+.dest.warn{background:var(--warn-soft);color:var(--warn)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th{background:#f0f3f8;text-align:left;padding:8px 10px;font-size:12px;color:var(--muted);white-space:nowrap;position:sticky;top:0}
+td{padding:8px 10px;border-top:1px solid var(--line);white-space:nowrap}
+tr:hover td{background:#fafbfd}
+tr.cityrow td{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;border-top:2px solid var(--accent);padding:6px 10px}
+tr.pricerow td{background:#fbfcfe;color:var(--muted);font-size:12px;padding:5px 10px 8px 14px;border-top:1px dashed var(--line)}
+.route{font-weight:600}
+.route .arrow{color:var(--muted);font-weight:400;margin:0 4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;padding:6px 14px;border-radius:20px;cursor:pointer}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.verdict{border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:14px}
+.verdict b{display:block;margin-bottom:4px}
+.v-good{background:var(--good-soft);border-left:4px solid var(--good)}
+.v-warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.v-bad{background:var(--bad-soft);border-left:4px solid var(--bad)}
+ol,ul{padding-left:20px;font-size:14px}
+li{margin-bottom:8px}
+.fine{font-size:12px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:24px}
+.score{display:inline-block;background:var(--warn);color:#fff;font-size:11px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+@media (max-width:600px){
+  header h1{font-size:18px}
+  section{padding:16px 14px}
+}
+
+:root{--muted:#556579;--good:#087a50;--bg:#f4f6fa;--warn:#97550b;--line:#dfe6ef}
+body{font-variant-numeric:tabular-nums}
+.wrap{max-width:1020px;padding:24px 20px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #439cfc;outline-offset:2px}
+a{color:var(--accent);text-underline-offset:3px}
+svg{display:block;flex:none}
+header{position:relative;isolation:isolate;overflow:hidden;padding:26px 30px 25px;background:linear-gradient(116deg,#0b488a,#1066b2 65%,#197cc5)}
+header h1{font-size:clamp(23px,3vw,30px);letter-spacing:.3px;line-height:1.45;margin:5px 0}
+header .sub{opacity:1;color:#e3efff;font-size:14px}
+.season{display:flex;align-items:center;gap:9px;font-size:14px;letter-spacing:.35px;font-weight:500}
+.art{position:absolute;right:0;bottom:-1px;width:39%;height:auto;z-index:-1;color:white}
+#air{display:inline-flex;border-radius:10px;background:#06326370;margin-top:18px;padding:4px;gap:2px}
+#air button{background:transparent;border:1px solid transparent;padding:6px 17px;border-radius:7px;font-weight:550;font-size:14px;color:#eff6ff}
+#air button:hover{background:#ffffff26}#air button.on{background:#fff;color:#09579e}
+.stats{grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{text-align:left;display:flex;align-items:center;gap:13px;padding:17px 16px;transition:border-color .2s}
+.stat:hover{border-color:var(--accent)}
+.stat .num{font-size:29px;line-height:1.2}
+.stat .lab{font-size:14px;margin-top:3px}
+.stat i{width:42px;height:42px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;border-radius:12px;flex:none}
+.stat:nth-child(2) i{color:var(--good);background:var(--good-soft)}
+.stat:nth-child(3) i{color:var(--warn);background:var(--warn-soft)}
+.stat:nth-child(4) i{color:var(--bad);background:var(--bad-soft)}
+section{padding:22px 24px;margin-bottom:18px;scroll-margin-top:12px}
+.top-good{border:1.5px solid #299366}
+section h2,dialog h2{font-size:20px;margin:0;line-height:1.45}
+h2 svg{color:var(--good)}
+.note,ol,ul,.fine{font-size:14px;line-height:1.75}
+.note{margin:7px 0 13px}
+.verdict{font-size:15px;margin:12px 0;padding:13px 16px}
+.v-good{background:#edf9f3}
+.dest-list{gap:7px;margin-top:6px}
+.dest{display:inline-flex;align-items:center;gap:5px;line-height:1.5;font-size:14px;background:white!important;border:1px solid #cce8dc;padding:5px 12px;border-radius:18px}
+.dest:hover,.city:hover{color:#084e8f;border-color:currentColor;text-decoration:underline}
+.dest.warn{border-color:#f1dfbd}
+.dest.back{color:#9c3636;border-color:#f2d3d4}
+.cluster{display:flex;align-items:baseline;gap:12px}
+.cluster strong{flex:none;font-size:14px;color:var(--good);min-width:88px}
+.cluster+.cluster{margin-top:9px;padding-top:10px;border-top:1px solid #d0ecdf}
+.cluster .dest-list{margin:0}
+.subtle{font-size:13px;color:var(--muted);font-weight:400}
+.tip{color:#87510a;font-size:13px}
+.controls,.between,.search{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.controls{margin:18px 0 12px}
+.filters{margin:0;gap:6px}
+.fbtn,.link{font-size:14px;font-weight:550}
+.fbtn{padding:6px 14px}
+.link,.city{color:var(--accent)}
+.link:hover{text-decoration:underline}
+.fbtn:not(.on):hover{background:var(--accent-soft)}
+.datebox{display:flex;align-items:end;gap:12px;flex-wrap:wrap;border-radius:10px;background:#f3f6fa;padding:14px;margin:10px 0}
+[hidden]{display:none!important}
+label{font-size:14px;color:var(--muted);display:block}
+input{display:block;background:#fff;border:1px solid #ccd7e5;padding:8px 10px;border-radius:8px;min-width:0;width:100%;font-size:16px;color:var(--ink);margin-top:4px;min-height:42px}
+input[type=date]{appearance:none;-webkit-appearance:none}
+.primary{padding:9px 18px;background:var(--accent);color:white;border-radius:8px;font-size:15px}
+#invalid{color:var(--bad);width:100%;font-size:14px}
+table{font-size:14px;min-width:0}
+th,td{padding:10px;font-size:14px}
+th{color:#4a596e;background:#eff3f8}
+th:first-child{border-radius:8px 0 0 0}
+th:last-child{border-radius:0 8px 0 0}
+td b{font-size:16px}
+td small,.caption{display:block;color:var(--muted);font-size:13px}
+.city{font-size:16px;font-weight:650}
+.tag{font-size:13px;padding:3px 9px}
+.more{display:flex;width:100%;justify-content:center;align-items:center;gap:6px;color:var(--accent);font-weight:600;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px}
+.empty{text-align:center;padding:24px 10px;color:var(--muted);font-size:15px}
+.search{margin-top:16px}
+.search input{margin:0;width:235px}
+.list-head{background:var(--accent-soft);color:var(--accent);padding:8px 12px;border-radius:8px 8px 0 0;font-weight:650}
+.group+.group{margin-top:16px}
+.flight{display:grid;grid-template-columns:52px minmax(160px,1.7fr) .8fr 70px 1.1fr 1fr .8fr;align-items:center;gap:8px;padding:10px 9px;border-bottom:1px solid var(--line);font-size:14px}
+.flight span:nth-child(2){font-weight:600}
+.flight span:nth-child(4){font-size:16px;font-weight:bold}
+.flight span:nth-child(n+5){color:var(--muted);font-size:13px}
+.flight span:first-child{color:var(--accent)}
+.flight.in span:first-child{color:var(--good)}
+.flight.head span{font-size:13px;color:var(--muted);font-weight:500}
+.quote{font-size:14px;color:#4a596e;background:#f7f9fc;padding:9px 12px}
+#all{scroll-margin-top:14px}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+#result{margin-bottom:0}
+#result b{font-size:17px}
+dialog{border:0;margin:auto;border-radius:16px;padding:0;color:var(--ink);max-height:88dvh;width:min(900px,94vw);max-width:100%;overscroll-behavior:contain}
+dialog::backdrop{background:#10223b77}
+dialog .between{position:sticky;top:0;background:#fff;padding:14px 20px;border-bottom:1px solid var(--line)}
+#detail{padding:4px 20px 22px}
+#close{font-size:25px;width:36px;height:36px;border-radius:50%;background:var(--bg);line-height:1}
+body:has(dialog[open]){overflow:hidden}
+footer{font-size:14px}
+@media(max-width:900px){
+.stat{padding:12px;gap:8px}.stat i{width:34px;height:34px}.stat .lab{font-size:13px}.art{width:36%}
+td,th{padding:8px 6px}.flight{grid-template-columns:42px 1.5fr .8fr 58px 1fr 1fr .8fr;gap:6px;padding:9px 3px}
+}
+@media(max-width:760px){
+.wrap{padding:12px}.stats{grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.stat{gap:12px;padding:12px 14px}.stat .num{font-size:24px}
+header{padding:19px 18px;margin-bottom:12px}.season{font-size:13px}.art{opacity:.55;width:42%}
+section{padding:16px 14px;margin-bottom:12px}section h2,dialog h2{font-size:18px}.verdict{padding:12px}
+.cluster{display:block}.cluster .dest-list{margin-top:6px}.dest{padding:5px 10px}.subtle{font-size:12px}
+thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+td{display:block;border:none;padding:0;white-space:normal}td small{overflow-wrap:anywhere}td:first-child{grid-area:1/1}td:nth-child(5){grid-area:1/2;text-align:right}
+td:nth-child(4){grid-area:3/1/4/3;color:var(--muted);font-size:13px}
+td:nth-child(4):before{content:'去程参考时长 · '}
+td:nth-child(2):before,td:nth-child(3):before{content:'去 ';color:var(--accent);font-size:13px}
+td:nth-child(3):before{content:'回 ';color:var(--good)}
+td small{font-size:12px}td:nth-child(3){border-left:1px solid var(--line);padding-left:10px}.fbtn{padding:7px 11px}
+.flight.head{display:none}.flight{grid-template-columns:35px 1fr auto auto;gap:3px 8px;font-size:14px;padding:12px 0}
+.flight span:nth-child(2){grid-area:1/2/2/4}
+.flight span:nth-child(3){grid-area:2/1/3/3;color:var(--muted);font-size:13px}
+.flight span:nth-child(4){grid-area:1/4;text-align:right}
+.flight span:nth-child(5){grid-area:2/3/3/5;text-align:right}
+.flight span:nth-child(6){grid-area:3/1/4/3}.flight span:nth-child(7){grid-area:3/3/4/5;text-align:right}
+.flight span:nth-child(6):before{content:'适用 '}.list-head{font-size:14px;padding:8px}
+.search input{width:100%}.datebox label{flex:1 1 42%;min-width:0}.datebox input{font-size:14px;padding:7px 4px}
+.numbers{grid-template-columns:1fr 1fr;gap:10px}.numbers label:last-child{grid-column:span 2}
+#detail{padding:4px 14px 18px}
+}
+@media(max-width:600px){
+header h1 span{display:block;font-size:25px}header h1{font-size:19px;margin:12px 0 6px}
+header .sub{max-width:75%;font-size:13px}header .sub span{display:block;text-indent:-1em}.art{width:56%;bottom:43px;right:-6%}
+#air{display:flex}#air button{flex:auto;padding:7px 5px}
+.stat{gap:9px;padding:11px}.stat i{width:32px;height:32px;border-radius:9px}
+.stat .lab{font-size:13px}.filters{width:100%}.fbtn{flex:1;padding:7px 5px;white-space:nowrap;font-size:13px}
+}
+@media(max-width:365px){.stat i{display:none}.fbtn{font-size:12px}.season{font-size:12px}.flight{gap:3px}.dest{padding:4px 7px}}
+@media(min-width:980px){.cluster .dest{padding-inline:9px}.cluster .dest-list{gap:5px}}
+@media(max-width:440px){#week .fbtn{padding:8px 4px;font-size:12px}#week{gap:4px}#week .fbtn:first-child{flex:none;padding:8px}.art{width:51%;bottom:57px;opacity:.45}}
+@media(max-width:365px){#week{display:grid;grid-template-columns:1fr 1fr}#week button:first-child{grid-column:span 2}.flight span:nth-child(2){font-size:13px}}
+@media(max-width:365px){td:nth-child(3){padding-left:5px}tr{column-gap:6px}td{font-size:13px}td b{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<svg class="art" viewBox="0 0 390 214" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+<g opacity=".21" stroke-width="1.4"><path d="M0 204H34V176H54V144H68V169H77V131H97V199H122V156H153V206H242V184H267V141L296 131L310 206H293L285 156L268 160L273 206H252M310 213V186H335V165H352V191H381V162H390"/>
+<path d="M301 213Q323 123 312 63L345 54Q334 130 357 213M316 70L341 63M318 77L339 71M320 83L337 79M318 131L338 129M313 172L344 171"/>
+<path d="M64 104H107M71 98H85M249 97H292M269 90H301M357 100H388"/></g>
+<g stroke-width="1.65" opacity=".7" transform="translate(188 0)">
+<path d="M0 58V76M-4 71Q0 67 4 71L6 77H-6Z"/>
+<circle cy="64" r="2.4" fill="white"/>
+<path d="M-6 77Q-13 93-50 105Q0 113 50 105Q14 93 6 77ZM-50 105L-44 110Q0 118 44 110L50 105M-34 112V123M34 112V123M-33 119Q-44 127-60 132Q0 140 60 132Q44 127 33 119M-60 132L-54 137Q0 145 54 137L60 132M-40 139V149M40 139V149M-40 147Q-48 154-71 160Q0 169 71 160Q48 154 40 147M-71 160L-64 165Q0 174 64 165L71 160"/>
+<path d="M-53 167V193H53V167M-43 168V193M-31 169V193M-19 169V193M19 169V193M31 169V193M43 168V193M-9 193V175H9V193M-58 194H58L73 199H-73ZM-75 200V205H75V200M-73 205L-94 212H94L73 205M-11 194L-17 213M11 194L17 213"/>
+<path opacity=".7" d="M-28 114V121H28V114M-22 114V121M-12 114V121M12 114V121M22 114V121M-35 140V149H35V140M-25 140V149M-15 140V149M25 140V149M15 140V149M0 77V109M-3 78Q-6 97-24 108M3 78Q6 97 24 108M-32 124Q0 130 32 124M-41 151Q0 159 41 151"/></g>
+<path d="M14 137Q48 41 132 50T252 42" stroke-dasharray="5 6" stroke-width="1.6" opacity=".7"/>
+<path transform="translate(268 35) rotate(-23) scale(1.25)" fill="white" stroke="none" d="M-12 1L-16-5H-13L-8-2H-2L-9-14H-5L5-2H13Q21 0 13 2H5L-5 14H-9L-2 2H-8L-13 5H-16Z"/>
+</svg>
+<div class="season">26 冬春航季　·　2026.10.25 – 2027.03.27</div>
+<h1>海航PLUS「666档」<span>北京往返适配分析</span></h1>
+<div class="sub">北京相关记录共 175 条<span>　已剔除 58 条仅限 2666 档的记录</span></div>
+<div id="air" role="group" aria-label="北京机场"></div>
+</header>
+<div class="stats" id="stats" aria-live="polite"></div>
+<section class="top-good" id="round">
+<h2><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5 6.5-7"/></svg><span id="roundTitle"></span></h2>
+<div class="note" id="intro"></div>
+<div id="clusters" class="verdict v-good"></div>
+<div class="controls"><div class="filters" id="week"></div><button class="link" id="custom" aria-expanded="false">按日期查询</button></div>
+<form id="dates" class="datebox" hidden>
+<label>去程日期<input type="date" id="go" required min="2026-10-25" max="2027-03-26"></label>
+<label>回程日期<input type="date" id="ret" required min="2026-10-26" max="2027-03-27"></label>
+<button class="primary">查往返</button><button type="button" id="reset" class="link">重置</button><div id="invalid" role="alert" hidden></div>
+</form>
+<p class="note" id="match" aria-live="polite"></p>
+<div id="pairs"></div>
+</section>
+<section id="single">
+<h2><span class="dot"></span>仅能兑换单程的城市</h2>
+<div id="one"></div>
+<div class="note" style="margin:10px 0 0">点击城市查看班期和另一程的参考票价。切换到单个机场后，也会列出另一程需要换北京机场的城市。</div>
+</section>
+<section id="all">
+<h2><span class="dot"></span><span id="listTitle"></span></h2>
+<div class="search"><div id="direction" class="filters"></div><input id="query" type="search" aria-label="搜索城市、机场或航班号" placeholder="搜索城市、机场或航班号"></div>
+<p class="note" id="count" aria-live="polite"></p>
+<div id="list"></div>
+</section>
+<section id="buy">
+<h2><span class="dot"></span>666 档值得买吗？</h2>
+<div class="note" id="advice"></div>
+<ol><li><b>先查往返。</b>对照出行日期和机场，确认能接受早班、深夜抵达或跨机场往返。</li>
+<li><b>只数可替代的航段。</b>去回都能用就算 2 段，只有一程能用就算 1 段。两种方案都要单买的那一程可相互抵消。</li>
+<li><b>核实兑换条件。</b>在海航 App 确认余票、日期限制、提前兑换时间、额外费用和退改规则。</li></ol>
+<div class="numbers"><label>单买含税价（元/程）<input type="number" id="fare" min="0" step=".01" value="500" inputmode="decimal"></label><label>兑换另付（元/程）<input type="number" id="tax" min="0" step=".01" value="120" inputmode="decimal"></label><label>计划兑换（段）<input type="number" id="n" min="1" step="1" value="2" inputmode="numeric"></label></div>
+<div class="verdict v-good" id="result" aria-live="polite"></div>
+<p class="caption">预填数值仅作演示。按每段平均费用估算，额外接送、住宿等支出请另计。</p>
+</section>
+<div class="fine"><b>数据与口径</b><p>航线、起飞时刻、班期与适用日期均来自《海航PLUS适用航班26冬春航线（A-Z排序版）》。同一航班按班期、时刻或目的地分行计数。上海虹桥、浦东合并为上海，具体机场见明细。往返按两天分别匹配，实际兑换以航司为准。</p>
+<p>时长按携程等公开时刻表的计划用时参考，部分按同航线估算，含可能的经停时间。单买价格取同程旅行公开页面，整理于 2026.12.26。区间为 12.27 至次年 01.03 每日低价的范围，单个起价为页面样本。价格按城市汇总，未限定机场、航司或直飞，含税口径和实际价格请以结算页为准。</p></div>
+<footer>海航PLUS · 北京往返　｜　<a href="https://manyizhang9848.github.io/vibe-lab/escape-series/hna-plus-analysis.html">查看上海版</a></footer>
+</main>
+<dialog aria-labelledby="detailTitle" id="modal"><div class="between"><h2 id="detailTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="detail"></div></dialog>
+<script>
+const source=[["北京大兴","成都天府","JD5559","1234567","07:45","10.25-03.27",1],["北京大兴","重庆江北","JD5755","1234567","07:45","10.25-03.27",1],["北京大兴","二连浩特","JD5221","1234567","20:05","10.25-03.27",1],["北京大兴","海口","JD5851","246","07:10","10.27-03.27",1],["北京大兴","海口","JD5851","1357","07:15","10.25-03.26",1],["北京大兴","杭州","JD5908","1234567","22:20","10.25-03.27",1],["北京大兴","昆明","JD5629","1234567","07:55","10.25-03.27",1],["北京大兴","三亚","JD5577","123467","20:35","10.25-03.27",1],["北京大兴","三亚","JD5577","5","20:50","10.30-03.26",1],["北京大兴","西双版纳","JD5107","1357","06:50","10.25-03.26",1],["北京大兴","西双版纳","JD5107","246","06:50","10.27-03.27",1],["北京大兴","永州","JD5851","246","07:10","10.27-03.27",1],["北京大兴","永州","JD5851","1357","07:15","10.25-03.26",1],["北京首都","安庆","CN7127","1234567","07:25","10.25-03.27",1],["北京首都","长沙","HU7135","1234567","07:15","10.25-03.27",1],["北京首都","长沙","HU7535","2346","20:55","10.27-03.27",1],["北京首都","长沙","HU7535","1","21:10","10.26-03.22",1],["北京首都","长沙","HU7535","57","21:15","10.25-03.26",1],["北京首都","长沙","HU7635","1234567","22:00","10.25-03.27",1],["北京首都","成都天府","HU7147","13","07:55","10.26-03.24",1],["北京首都","成都天府","HU7147","24567","08:00","10.25-03.27",1],["北京首都","重庆江北","HU7367","1234567","22:05","10.25-03.27",1],["北京首都","大连","HU7103","7","06:40","10.25-03.21",1],["北京首都","大连","HU7103","1","06:55","10.26-03.22",1],["北京首都","大连","HU7103","23456","07:30","10.27-03.27",1],["北京首都","东营","HU7125","1357","21:15","10.25-03.26",1],["北京首都","广州","HU7815","1234567","20:30","10.25-03.27",1],["北京首都","贵阳","HU7189","1234567","07:20","10.25-03.27",1],["北京首都","哈尔滨","CN7139","1234567","07:55","10.25-03.27",2],["北京首都","哈尔滨","HU7129","1234567","22:30","10.25-03.27",2],["北京首都","海口","HU7282","123457","20:00","10.25-03.26",2],["北京首都","海口","HU7282","6","20:15","10.31-03.27",2],["北京首都","海口","HU7382","1234567","08:00","10.25-03.27",2],["北京首都","杭州","HU7277","3467","07:55","10.25-03.25",2],["北京首都","杭州","HU7277","125","08:00","10.26-03.26",2],["北京首都","杭州","HU7377","47","21:30","10.25-03.25",2],["北京首都","杭州","HU7377","1356","21:30","10.26-03.27",2],["北京首都","杭州","HU7377","2","21:30","10.27-03.23",2],["北京首都","呼伦贝尔","HU7105","46","07:40","10.29-03.27",2],["北京首都","呼伦贝尔","HU7105","2","07:45","10.27-03.23",2],["北京首都","霍林郭勒","HU7193","13","20:30","10.26-03.24",2],["北京首都","霍林郭勒","HU7193","5","20:45","10.30-03.26",2],["北京首都","霍林郭勒","HU7193","7","21:00","10.25-03.21",2],["北京首都","鸡西","HU7123","246","08:00","10.27-03.27",2],["北京首都","昆明","8L9988","1234567","21:35","10.25-03.27",2],["北京首都","兰州","HU7197","1234567","07:55","10.25-03.27",2],["北京首都","兰州","HU7297","5","20:00","10.30-03.26",2],["北京首都","南昌","HU7143","1357","07:55","10.25-03.26",2],["北京首都","南昌","HU7143","246","08:00","10.27-03.27",2],["北京首都","三亚","HU7079","1357","07:55","10.25-03.26",2],["北京首都","三亚","HU7079","246","08:00","10.27-03.27",2],["北京首都","上海虹桥","HU7601","1234567","07:25","10.25-03.27",2],["北京首都","上海虹桥","HU7609","123456","20:15","10.26-03.27",2],["北京首都","上海虹桥","HU7609","7","20:30","10.25-03.21",2],["北京首都","深圳","HU7715","123456","20:30","10.26-03.27",2],["北京首都","深圳","HU7715","7","20:45","10.25-03.21",2],["北京首都","西安","HU7137","12346","06:40","10.26-03.27",2],["北京首都","西安","HU7337","1234567","21:55","10.25-03.27",2],["北京首都","西双版纳","HU7657","5","07:40","10.30-03.26",2],["北京首都","西双版纳","HU7657","1","07:45","10.26-03.22",2],["北京首都","榆林","HU7133","2","20:30","10.27-03.23",3],["北京首都","榆林","HU7133","7","21:15","10.25-03.21",3],["长沙","北京首都","HU7136","1234567","07:30","10.25-03.27",3],["长沙","北京首都","HU7536","1234567","21:45","10.25-03.27",3],["大连","北京首都","HU7104","1234567","21:15","10.25-03.27",6],["东营","北京首都","HU7126","1357","23:20","10.25-03.26",6],["二连浩特","北京大兴","JD5222","1234567","22:10","10.25-03.27",6],["广州","北京大兴","JD5922","1234567","20:25","10.25-03.27",7],["广州","北京首都","HU7802","57","08:00","10.25-03.26",7],["广州","北京首都","HU7802","12346","08:00","10.26-03.27",7],["广州","北京首都","HU7814","1234567","20:15","10.25-03.27",7],["广州","北京首都","HU7816","1234567","21:15","10.25-03.27",7],["贵阳","北京大兴","JD5256","1234567","20:40","10.25-03.27",8],["哈尔滨","北京首都","CN7140","124567","20:30","10.25-03.27",9],["哈尔滨","北京首都","CN7140","3","20:30","10.28-03.24",9],["哈尔滨","北京首都","HU7130","1234567","22:00","10.25-03.27",9],["海口","北京首都","HU7181","124567","08:00","10.25-03.27",9],["海口","北京首都","HU7181","3","08:00","10.28-03.24",9],["海口","北京首都","HU7781","1234567","20:00","10.25-03.27",9],["杭州","北京首都","HU7578","1234567","07:30","10.25-03.27",11],["杭州","北京首都","HU7678","2467","21:10","10.25-03.27",11],["杭州","北京首都","HU7678","135","21:10","10.26-03.26",11],["呼伦贝尔","北京大兴","JD5940","1234567","22:40","10.25-03.27",13],["呼伦贝尔","北京首都","CN7886","1234567","20:45","10.25-03.27",13],["霍林郭勒","北京首都","HU7194","135","23:00","10.26-03.26",13],["霍林郭勒","北京首都","HU7194","7","23:20","10.25-03.21",13],["丽江","北京大兴","JD5182","1234567","21:45","10.25-03.27",15],["满洲里","北京首都","HU7674","246","21:40","10.27-03.27",16],["南宁","北京首都","HU7154","124567","20:15","10.25-03.27",16],["南宁","北京首都","HU7154","3","20:15","10.28-03.24",16],["三亚","北京首都","HU7480","123456","20:30","10.26-03.27",18],["三亚","北京首都","HU7480","7","22:05","10.25-03.21",18],["上海虹桥","北京首都","HU7610","1234567","20:55","10.25-03.27",19],["上海浦东","北京首都","HU7614","3457","06:55","10.25-03.26",19],["上海浦东","北京首都","HU7614","26","07:20","10.27-03.27",20],["上海浦东","北京首都","HU7614","1","07:55","10.26-03.22",20],["深圳","北京首都","HU7702","37","07:30","10.25-03.24",20],["深圳","北京首都","HU7702","12456","07:30","10.26-03.27",20],["深圳","北京首都","HU7716","1234567","21:10","10.25-03.27",20],["武汉","北京首都","HU7188","1234567","20:15","10.25-03.27",23],["武汉","北京首都","HU7286","6","20:00","10.31-03.27",23],["厦门","北京首都","HU7492","247","20:35","10.25-03.25",25],["厦门","北京首都","HU7492","1356","20:35","10.26-03.27",25],["西安","北京首都","HU7538","12467","21:50","10.25-03.27",25],["西双版纳","北京大兴","JD5108","246","20:40","10.27-03.27",27],["西双版纳","北京大兴","JD5108","1357","21:20","10.25-03.26",27],["西双版纳","北京大兴","JD5112","1357","20:45","10.25-03.26",27],["西双版纳","北京大兴","JD5112","246","21:10","10.27-03.27",27],["西双版纳","北京首都","HU7184","7","20:15","10.25-03.21",27],["西双版纳","北京首都","HU7184","12456","20:15","10.26-03.27",27],["西双版纳","北京首都","HU7184","3","20:15","10.28-03.24",27],["银川","北京首都","CN7670","357","22:00","10.25-03.26",28],["银川","北京首都","CN7670","12467","22:00","10.25-03.27",28],["玉林","北京首都","HU7110","135","21:00","10.26-03.26",28],["榆林","北京首都","HU7134","4","22:25","10.29-03.25",28],["榆林","北京首都","HU7134","2","22:55","10.27-03.23",28],["榆林","北京首都","HU7134","7","23:40","10.25-03.21",28]],prices={"兰州":[300,null,"https://m.ly.com/travel/flight/LHW-BJS"],"南昌":[239,496,"https://m.ly.com/travel/flight/KHN-BJS"],"安庆":[480,600,"https://m.ly.com/travel/flight/AQG-BJS"],"成都天府":[350,null,"https://m.ly.com/travel/flight/CTU-BJS"],"昆明":[300,490,"https://m.ly.com/travel/flight/KMG-BJS"],"永州":[350,790,"https://m.ly.com/travel/flight/LLF-BJS"],"重庆江北":[239,460,"https://m.ly.com/travel/flight/CKG-BJS"],"鸡西":[0,null,"https://m.ly.com/travel/flight/JXA-BJS"],"丽江":[400,null,"https://www.ly.com/flights/itinerary/oneway/PEK-LJG?date=2026-12-25"],"南宁":[520,null,"https://m.ly.com/travel/flight/BJS-NNG"],"厦门":[360,398,"https://m.ly.com/travel/flight/BJS-XMN"],"武汉":[260,null,"https://m.ly.com/travel/flight/BJS-WUH"],"满洲里":[0,null,"https://m.ly.com/travel/flight/BJS-NZH"],"玉林":[0,null,"https://m.ly.com/travel/flight/BJS-YLX"],"银川":[219,460,"https://m.ly.com/travel/flight/BJS-INC"]},duration={"三亚":{"HU7079":260,"JD5577":235,"HU7480":240},"上海":{"HU7609":135,"HU7601":130,"HU7610":140,"HU7614":145},"东营":{"est":80},"二连浩特":{"est":85},"呼伦贝尔":{"HU7105":140,"CN7886":135,"JD5940":135},"哈尔滨":{"HU7129":120,"CN7139":115,"CN7140":150,"HU7130":135},"大连":{"HU7103":80,"HU7104":90},"广州":{"HU7815":205,"HU7816":175,"HU7814":180,"HU7802":175,"JD5922":165},"杭州":{"JD5908":125,"HU7277":135,"HU7578":145,"HU7678":145,"est":135},"榆林":{"est":105},"海口":{"HU7282":250,"JD5851":320,"HU7382":230,"HU7781":225,"HU7181":205},"深圳":{"HU7715":215,"HU7702":190,"HU7716":185},"西双版纳":{"JD5107":250,"HU7657":275,"HU7184":240,"JD5108":215,"JD5112":210},"西安":{"est":140},"贵阳":{"HU7189":210,"JD5256":150},"长沙":{"HU7635":155,"HU7535":155,"HU7135":165,"HU7536":145,"HU7136":140},"霍林郭勒":{"est":100},"兰州":{"HU7297":145,"HU7197":155},"南昌":{"HU7143":145},"安庆":{"est":125},"成都天府":{"HU7147":190,"JD5559":170},"昆明":{"8L9988":220,"JD5629":210},"永州":{"est":170},"重庆江北":{"JD5755":160,"HU7367":170},"鸡西":{"est":150},"丽江":{"est":165},"南宁":{"HU7154":205},"厦门":{"HU7492":180},"武汉":{"HU7188":120,"est":120},"满洲里":{"est":145},"玉林":{"est":200},"银川":{"CN7670":125}},urls={"三亚":"https://flights.ctrip.com/international/Schedule/bjs-syx.html","上海":"https://flights.ctrip.com/international/schedule/BJS-SHA.html","东营":"https://www.flight.info/HU7125","二连浩特":"https://www.flight.info/JD5221","呼伦贝尔":"https://flights.ctrip.com/international/schedule/BJS-HLD.html","哈尔滨":"https://flights.ctrip.com/international/Schedule/bjs-hrb.html","大连":"https://flights.ctrip.com/international/schedule/BJS-DLC.html","广州":"https://flights.ctrip.com/international/schedule/BJS-CAN.html","杭州":"https://flights.ctrip.com/international/Schedule/bjs-hgh.html","榆林":"https://www.flight.info/HU7133","海口":"https://flights.ctrip.com/international/schedule/BJS-HAK.html","深圳":"https://flights.ctrip.com/international/schedule/BJS-SZX.html","西双版纳":"https://flights.ctrip.com/international/schedule/BJS-JHG.html","西安":"https://www.airpaz.com/zh/airlines/HU-Hainan-Airlines/airport-city/beijing-capital-international-airport-pek-xi-an-cn","贵阳":"https://flights.ctrip.com/international/Schedule/BJS-KWE.html","长沙":"https://flights.ctrip.com/international/Schedule/BJS-CSX.html","霍林郭勒":"https://flyteam.jp/airline_route/pek_huo/flight_schedule","兰州":"https://flights.ctrip.com/international/schedule/BJS-LHW.html","南昌":"https://flights.ctrip.com/international/Schedule/BJS-KHN.html","安庆":"https://www.flight.info/CN7127","成都天府":"https://flights.ctrip.com/international/Schedule/BJS-CTU.html","昆明":"https://flights.ctrip.com/international/schedule/BJS-KMG.html","永州":"https://www.flight.info/JD5851","重庆江北":"https://flights.ctrip.com/international/Schedule/bjs-ckg.html","鸡西":"https://www.flight.info/HU7123","丽江":"https://www.flight.info/JD5182","南宁":"https://flights.ctrip.com/international/Schedule/bjs-nng.html","厦门":"https://flights.ctrip.com/international/schedule/BJS-XMN.html","武汉":"https://flights.ctrip.com/international/schedule/bjs-wuh.html","满洲里":"https://www.flight.info/HU7674","玉林":"https://www.flight.info/HU7110","银川":"https://flights.ctrip.com/international/Schedule/BJS-INC.html"};
+
+const $=id=>document.getElementById(id), days='日一二三四五六日', short=a=>a.replace(/^北京/,'');
+const weekstr=s=>s==='1234567'?'每天':s==='123456'?'周一至六':s==='12345'?'周一至五':'周'+Array.from(s,n=>days[n]).join('');
+const iso=s=>(s.startsWith('1')?'2026-':'2027-')+s.replace('.','-');
+const dateDay=v=>String(new Date(v+'T12:00:00Z').getUTCDay()||7);
+const DATA=source.map(([a,b,f,d,t,w,p])=>{
+ const out=a.startsWith('北京'),airport=short(out?a:b),city=(out?b:a).replace(/^上海.+/,'上海');
+ const [from,to]=w.split('-').map(iso),mins=duration[city][f]||duration[city].est;
+ return {a,b,f,d,t,w,p,out,airport,city,from,to,mins,late:parseInt(t)>=18};
+});
+const icons=[
+'M3 10l8 2 6-7q3-3 4-1t-1 4l-6 6 1 7-2 1-3-6-4 3-3-1 3-4-5-3Z',
+'M3 7h17l-4-4M21 17H4l4 4',
+'M2 20h20M4 13l3 2 13-5q3-2 0-3L13 9 7 4 5 5l4 6-3 1-3-2-2 1Z',
+'M2 20h20M2 6l2 6 15 4q4 0 2-3l-6-2-3-8-2 1v6L6 9 4 5Z'];
+const svg=i=>`<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="${icons[i]}"/></svg>`;
+let ap=0,mode=0,dir=0,expanded=false,limit=5,rows,groups,both,onlyOut,onlyBack,dates=[];
+const group=data=>{
+ let g={}; for(const x of data){g[x.city]??={out:[],back:[]};g[x.city][x.out?'out':'back'].push(x)}return g
+};
+const airports=['','首都','大兴'];
+const daily=list=>new Set(list.flatMap(x=>[...x.d])).size===7;
+const every=g=>daily(g.out)&&daily(g.back);
+const priceOrder=c=>prices[c]?.[0]||9999;
+const order=['上海','杭州','长沙','海口','三亚','哈尔滨','大连','广州','深圳','西双版纳','二连浩特','贵阳','西安','呼伦贝尔','东营','霍林郭勒','榆林'];
+const link=(url,word)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${word}</a>`;
+const tabs=(id,labels,index,fn)=>{
+ $(id).innerHTML=labels.map((s,i)=>`<button class="fbtn ${i===index?'on':''}" aria-pressed="${i===index}">${s}</button>`).join('');
+ [...$(id).children].forEach((b,i)=>b.onclick=()=>{fn(i);$(id).children[i]?.focus({preventScroll:true})});
+};
+const chip=(c,cls='ok')=>`<button class="dest ${cls}" data-city="${c}">${c}${c==='贵阳'&&!ap?'<span class="tip">跨机场</span>':''}</button>`;
+function update(){
+ rows=DATA.filter(x=>!ap||airports[ap]===x.airport);groups=group(rows);
+ both=order.filter(c=>groups[c]?.out.length&&groups[c]?.back.length);
+ const single=k=>Object.keys(groups).filter(c=>!both.includes(c)&&groups[c][k].length).sort((a,b)=>priceOrder(a)-priceOrder(b)||a.localeCompare(b,'zh'));
+ onlyOut=single('out');onlyBack=single('back');
+ tabs('air',['北京两场','首都 PEK','大兴 PKX'],ap,i=>{ap=i;expanded=false;dir=0;limit=5;$('query').value='';update()});
+ const labels=['666 档可用记录','往返都通的目的地','仅可从北京出发','仅可飞回北京'];
+ $('stats').innerHTML=[rows.length,both.length,onlyOut.length,onlyBack.length].map((n,i)=>`<button class="stat" data-scroll="${['all','round','outbound','inbound'][i]}"><i>${svg(i)}</i><div><div class="num">${n}</div><div class="lab">${labels[i]}</div></div></button>`).join('');
+ $('roundTitle').textContent=`能往返的目的地（${both.length} 个）`;
+ $('intro').innerHTML=['去程和回程均在 666 档清单内。<b>贵阳</b>只能首都去、大兴回。点击城市查看全部班次和适用日期。','只看北京首都机场。贵阳的回程落地大兴，已移入仅去程清单。点击城市查看班次。','只看北京大兴机场。二连浩特和西双版纳的去回程每天都有班次。点击城市查看班次。'][ap];
+ $('clusters').innerHTML=[true,false].map(v=>{
+ const names=both.filter(c=>every(groups[c])===v);
+ return names.length?`<div class="cluster"><strong>${v?'每天往返':'部分日期'} · ${names.length}</strong><div class="dest-list">${names.map(c=>chip(c)).join('')}</div></div>`:'';
+ }).join('');
+ $('one').innerHTML=[onlyOut,onlyBack].map((list,i)=>`<div id="${i?'inbound':'outbound'}" class="verdict ${i?'v-bad':'v-warn'}"><b>${i?'仅可飞回北京，去程'+(ap?'另购或换机场':'需另行安排'):'仅可从北京出发，回程'+(ap?'另购或换机场':'需另行安排')}（${list.length} 个）</b><div class="dest-list">${list.map(c=>chip(c,i?'back':'warn')).join('')}</div></div>`).join('');
+ $('listTitle').textContent=`全部 ${rows.length} 条 666 档可用记录`;
+ $('advice').textContent=['常飞上海、杭州或长沙，可以优先看周五晚去、周日晚回。成都天府和重庆江北只有去程可用，预算里要留出返程票款。','首都机场往返上海、杭州、长沙都有早晚班。若想往返西双版纳，首都去程仅周一、周五，周六早班可改从大兴走。','只用大兴机场，可完整往返的目的地只有二连浩特和西双版纳。若能接受从首都机场返回，再看三亚、杭州、海口。'][ap];
+ renderPairs();renderList()
+}
+function match(x,i){
+ if(mode===3){let dt=dates[i];return x.from<=dt&&dt<=x.to&&x.d.includes(dateDay(dt))}
+ if(mode===0)return true;
+ if(i)return x.late&&x.d.includes('7');
+ return mode===1?x.late&&x.d.includes('5'):x.t<'12:00'&&x.d.includes('6')
+}
+function choose(c){
+ const g=groups[c],out=g.out.filter(x=>match(x,0)),back=g.back.filter(x=>match(x,1));
+ if(!out.length||!back.length)return;
+ const score=(o,b)=> (o.airport===b.airport?40:0)+(c==='上海'&&o.b===b.a?20:0)+(b.late?20:0)+(o.late&&o.d.includes('5')?15:!o.late&&o.d.includes('6')?12:0)+(b.d.includes('7')?8:0)+(o.d.length+b.d.length)*.45-(o.mins+b.mins)/180;
+ const [o,b]=out.flatMap(o=>back.map(b=>[o,b])).sort(([a,b],[x,y])=>score(x,y)-score(a,b))[0];
+ return {c,o,b}
+}
+const dur=x=>`约${Math.floor(x.mins/60)}小时${x.mins%60?x.mins%60+'分':''}`;
+const pairCell=x=>`<td><b>${x.t}</b>　${x.f}<small>${x.airport}${x.city==='上海'?' · '+(x.out?x.b:x.a).slice(2):''} · ${mode?('周'+days[mode===3?dateDay(dates[x.out?0:1]):x.out?(mode===1?5:6):7]):weekstr(x.d)}</small></td>`;
+function badge({c,o,b}){
+ const cross=o.airport!==b.airport;
+ const late=[o,b].some(x=>parseInt(x.t)*60+Number(x.t.slice(3))+x.mins>=1440);
+ let s=cross?'跨机场':c==='海口'&&o.f==='JD5851'?'经停永州':c==='上海'&&o.b!==b.a?'沪上换机场':!mode&&!every(groups[c])?'留意班期':late?'可能次日到':!o.late&&b.late?'早去晚回':o.late&&b.late?'晚去晚回':'同机场往返';
+ return `<td><span class="tag ${['早去晚回','晚去晚回','同机场往返'].includes(s)?'g':'w'}">${s}</span></td>`
+}
+function renderPairs(){
+ tabs('week',['全部往返','周五晚去 · 周日晚回','周六早去 · 周日晚回'],mode,i=>{mode=i;expanded=false;toggleDate(false);renderPairs()});
+ const matched=both.map(choose).filter(Boolean);
+ $('match').textContent=(mode===3?dates.map(d=>d.slice(5).replace('-','.')+' 周'+days[dateDay(d)]).join(' 至 ')+ '，':'')+`共 ${matched.length} 个目的地，每城展示一组${mode?'匹配班次':'代表班次'}。`+(!mode?'时刻均为当地起飞时间。':mode===3?'仅按 PDF 班期匹配，请另查余票。':'早班为 12:00 前，晚班为 18:00 起，按常规班期筛选。');
+ $('pairs').innerHTML=matched.length?`<table><thead><tr><th>目的地</th><th>去程 · 北京出发</th><th>回程 · 飞回北京</th><th>去程参考时长</th><th>出行提示</th></tr></thead><tbody>${matched.slice(0,expanded?undefined:6).map(p=>`<tr><td><button class="city" data-pair="${p.c}">${p.c}</button></td>${pairCell(p.o)}${pairCell(p.b)}<td>${dur(p.o)}</td>${badge(p)}</tr>`).join('')}</tbody></table>${matched.length>6?`<button class="more" id="expand">${expanded?'收起对照表':'展开全部 '+matched.length+' 个目的地'}</button>`:''}`:'<p class="empty">未找到同时满足去程和回程的班次。可换一组日期或切换北京两场。</p>';
+ if($('expand'))$('expand').onclick=()=>{expanded=!expanded;renderPairs();if(!expanded)$('week').scrollIntoView({block:'center'})}
+}
+function toggleDate(show){
+ $('dates').hidden=!show;$('custom').setAttribute('aria-expanded',String(show));$('custom').textContent=show?'收起日期':mode===3?'更换日期':'按日期查询';
+}
+$('custom').onclick=()=>toggleDate($('dates').hidden);
+$('dates').onsubmit=e=>{
+ e.preventDefault();const a=$('go').value,b=$('ret').value;
+ $('invalid').hidden=a<b;if(a>=b){$('invalid').textContent='回程日期需晚于去程日期。';return}
+ mode=3;dates=[a,b];expanded=false;renderPairs()
+};
+$('reset').onclick=()=>{$('dates').reset();$('invalid').hidden=true;mode=0;expanded=false;toggleDate(false);renderPairs()};
+
+
+const priority=x=>((/[67]/.test(x.d)||x.late&&x.d.includes('5'))?0:4)+(x.late?0:2);
+const byTime=(a,b)=>priority(a)-priority(b)||a.t.localeCompare(b.t);
+const flightHead='<div class="flight head"><span>方向</span><span>航线</span><span>航班号</span><span>起飞</span><span>班期</span><span>适用日期</span><span>参考时长</span></div>';
+function flight(x){
+ return `<div class="flight ${x.out?'':'in'}" title="PDF 第 ${x.p} 页"><span>${x.out?'去程':'回程'}</span><span>${x.a} → ${x.b}</span><span>${x.f}</span><span>${x.t}</span><span>${weekstr(x.d)}</span><span>${x.w.replace('-','–')}</span><span>${dur(x)}</span></div>`
+}
+function quote(c){
+ const g=groups[c],leg=g.out.length?'回程':'去程';
+ if(g.out.length&&g.back.length)return '';
+ const p=prices[c];if(!p)return `<div class="quote">${leg}可改用北京${ap===1?'大兴':'首都'}机场，切换「北京两场」查看。</div>`;
+ const [lo,hi,url]=p;
+ return `<div class="quote">${leg}需单买 · ${g.out.length?c+' → 北京':'北京 → '+c}　${lo?link(url,hi?'参考 ¥'+lo+'–'+hi:'样本 ¥'+lo+' 起'):'暂无可靠参考价'}</div>`
+}
+function displayGroup(c,data){
+ const g=groups[c],info=g.out.length&&g.back.length?`去 ${g.out.length} 条 · 回 ${g.back.length} 条`:g.out.length?'仅去程':'仅回程';
+ return `<div class="group"><div class="list-head between"><button class="city" data-city="${c}">${c}</button><span class="subtle">${info}</span></div>${flightHead}${data.map(flight).join('')}${quote(c)}</div>`;
+}
+function renderList(){
+ tabs('direction',['全部','北京出发','飞回北京'],dir,i=>{dir=i;limit=5;renderList()});
+ let q=$('query').value.trim().toUpperCase();
+ let all=[...both,...onlyOut.concat(onlyBack).sort((a,b)=>priceOrder(a)-priceOrder(b))].map(c=>[c,['out','back'].flatMap(k=>groups[c][k].slice().sort(byTime)).filter(x=>(!dir||x.out===(dir===1))&&[x.city,x.a,x.b,x.f,x.airport==='首都'?'PEK':'PKX'].some(t=>t.includes(q)))]).filter(([c,x])=>x.length);
+ let n=all.reduce((s,[c,items])=>s+items.length,0);
+ $('count').textContent=`匹配 ${n} 条，涉及 ${all.length} 个城市。组内优先显示周末或周五晚的班次，标题统计该城在所选机场的全部记录。`;
+ $('list').innerHTML=n?all.slice(0,limit).map(([c,data])=>displayGroup(c,data)).join('')+(all.length>5?`<button class="more" id="load">${limit>=all.length?'收起航班明细':'显示剩余 '+(all.length-limit)+' 个城市'}</button>`:''):'<div class="empty">没有匹配的记录，请检查机场、方向或搜索词。</div>';
+ if($('load'))$('load').onclick=()=>{limit=limit>=all.length?5:all.length;renderList();if(limit===5)$('all').scrollIntoView()}
+}
+$('query').oninput=()=>{limit=5;renderList()};
+const reminders={贵阳:'去程从北京首都出发，回程落地北京大兴。',上海:'去程落地虹桥，回程可从虹桥或浦东出发。',海口:'大兴出发的 JD5851 经停永州，首都出发另有 HU7382 和 HU7282。',杭州:'HU7277 的 07:55 班次只列至 2027 年 3 月 25 日。',西双版纳:'大兴每天有去程，首都去程只在周一、周五。',榆林:'去程只有周二和周日。请留意末班交通。',西安:'周三、周五没有适用回程。',呼伦贝尔:'首都去程在周二、周四和周六，回程两个机场都有。',东营:'只在周一、周三、周五和周日有往返班次。',霍林郭勒:'回程起飞较晚，注意抵京后的交通。',三亚:'周日回程 22:05 起飞，预计次日抵京。'};
+function openCity(c,pair){
+ const g=groups[c],data=[...g.out.slice().sort(byTime),...g.back.slice().sort(byTime)].filter(x=>!pair||match(x,x.out?0:1));
+ $('detailTitle').textContent=c+' · '+(airports[ap]||'北京两场');
+ $('detail').innerHTML=`<p class="note">${pair&&mode?['','周五晚去，周日晚回','周六早去，周日晚回',dates.join(' 至 ')][mode]:'全航季'} · ${data.length} 条记录　${reminders[c]||''}</p>${flightHead}${data.map(flight).join('')}${quote(c)}<p class="note">航线表第 ${[...new Set(data.map(x=>x.p))].sort((a,b)=>a-b).join('、')} 页　·　${link(urls[c],'查看航线时长参考')}<br>起飞时刻按 PDF 展示，参考时长可能随班次变动。晚班可能次日抵达。</p>${pair&&mode?`<button class="link" data-city="${c}">查看全航季班次</button>`:''}`;
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
+}
+$('close').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').close()};
+document.addEventListener('click',e=>{
+ let el=e.target.closest('button');if(!el)return;
+ const {city,pair,scroll}=el.dataset;
+ if(city||pair)openCity(city||pair,!!pair);
+ if(scroll){if(scroll==='all'){$('query').value='';dir=0;limit=5;renderList()}$(scroll).scrollIntoView({block:'start'})}
+});
+function calculate(){
+ const inputs=['fare','tax','n'].map($),[f,t,n]=inputs.map(x=>x.valueAsNumber);
+ const result=$('result');
+ if(inputs.some(x=>!Number.isFinite(x.valueAsNumber)||!x.validity.valid)){result.textContent='请填写非负金额和正整数航段数。';return}
+ const price=Math.round(f*100),fee=Math.round(t*100),diff=price-fee,delta=n*diff-66600;
+ const money=v=>'¥'+(v/100).toLocaleString('zh-CN',{maximumFractionDigits:2});
+ result.className='verdict '+(delta>=0?'v-good':'v-warn');
+ result.innerHTML=`<b>${delta===0?'刚好回本':delta>0?'预计节省 '+money(delta):'比单买多花 '+money(-delta)}</b>单买共 ${money(n*price)}，购买 666 档并兑换共 ${money(66600+n*fee)}。${diff>0?'按此差价，至少兑换 '+Math.ceil(66600/diff)+' 段可回本。':'兑换费用不低于单买价格，无法靠增加航段回本。'}`;
+}
+document.querySelector('.numbers').oninput=calculate;
+update();calculate();
+
+</script></body></html>
